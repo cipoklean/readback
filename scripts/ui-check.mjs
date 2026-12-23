@@ -237,6 +237,15 @@ async function clickSample(page, kind) {
 
 async function imogenFlow(page, dashboard) {
   await chooseAndStart(page, 'Imogen Hartley');
+  await page.locator('.check-table').waitFor({ state: 'visible', timeout: 15000 });
+  const beforeFirstResult = await page.evaluate(() => ({
+    attempts: document.querySelectorAll('.attempt').length,
+    results: [...document.querySelectorAll('.check-table td[data-label="Result"]')].map((cell) => cell.textContent.trim()),
+  }));
+  if (beforeFirstResult.attempts > 0) fail('the first clip finished before its waiting state could be checked');
+  else if (beforeFirstResult.results.length !== 7 || beforeFirstResult.results.some((text) => text !== 'Checking')) {
+    fail(`fields should read "Checking" before the first result: ${JSON.stringify(beforeFirstResult.results)}`);
+  } else pass('fields read "Checking", not "Flagged", before the first clip is judged');
   await waitBody(page, /Attempt 1 blocked/, 60000, 'Imogen attempt 1 blocked');
   await waitBody(page, /Day and month swapped/, 10000, 'Imogen pickup date reason');
   pass('Imogen attempt 1 is visibly blocked on Pickup date');

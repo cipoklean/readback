@@ -1,7 +1,7 @@
 import { fieldLabels, fieldOrder, reasonText } from "../lib/copy";
 import { formatRawField } from "../lib/format";
 import type { AttemptField, CallDetail, RefillFields } from "../lib/types";
-import { FieldStatusBadge } from "./StatusIcon";
+import { FieldStatusBadge, PendingBadge } from "./StatusIcon";
 
 function latestHeard(call: CallDetail, field: string) {
   for (let index = call.attempts.length - 1; index >= 0; index--) {
@@ -22,6 +22,7 @@ function firstFailure(call: CallDetail, field: string): { row: AttemptField; att
 function expectedValue(call: CallDetail, field: string) {
   const row = latestHeard(call, field);
   if (row) return row.expected;
+  if (field === "strength") return call.fields.strength;
   return formatRawField(field as keyof RefillFields, call.fields, call.locale);
 }
 
@@ -37,10 +38,11 @@ function failureNote(call: CallDetail, field: string) {
   return `Attempt ${failure.attemptNumber}: ${reason.charAt(0).toLowerCase()}${reason.slice(1)}`;
 }
 
-function resultContent(status: Parameters<typeof FieldStatusBadge>[0]["status"], note: string | null) {
+function resultContent(call: CallDetail, field: string, note: string | null) {
+  const status = call.fieldStatuses[field];
   return (
     <span className="result-content">
-      <FieldStatusBadge status={status} />
+      {status ? <FieldStatusBadge status={status} /> : <PendingBadge status={call.status} />}
       {note ? (
         <span className="result-note">
           <span className="note-separator">{" · "}</span>
@@ -67,14 +69,14 @@ export function CheckTable({ call }: { call: CallDetail }) {
         <tbody>
           {fieldOrder.map((field) => {
             const heard = latestHeard(call, field);
-            const status = (call.fieldStatuses[field] ?? (heard?.ok ? "verified" : "flagged"));
+            const status = call.fieldStatuses[field] ?? "pending";
             const note = failureNote(call, field);
             return (
               <tr className={`check-row check-row--${status}`} key={field}>
                 <th scope="row" data-label="Field">{fieldLabels[field]}{" "}</th>
                 <td data-label="On file">{expectedValue(call, field)}{" "}</td>
                 <td data-label="Heard">{heardValue(heard)}{" "}</td>
-                <td data-label="Result">{resultContent(status, note)}</td>
+                <td data-label="Result">{resultContent(call, field, note)}</td>
               </tr>
             );
           })}
@@ -97,7 +99,7 @@ export function ReceiptTable({ call }: { call: CallDetail }) {
       </thead>
       <tbody>
         {fieldOrder.map((field) => {
-          const status = (call.fieldStatuses[field] ?? "flagged");
+          const status = call.fieldStatuses[field] ?? "pending";
           const note = failureNote(call, field);
           return (
             <tr className={`check-row check-row--${status}`} key={field}>
@@ -111,7 +113,7 @@ export function ReceiptTable({ call }: { call: CallDetail }) {
                   </td>
                 );
               })}
-              <td data-label="Result">{resultContent(status, note)}</td>
+              <td data-label="Result">{resultContent(call, field, note)}</td>
             </tr>
           );
         })}

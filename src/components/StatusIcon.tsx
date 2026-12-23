@@ -26,6 +26,10 @@ export function StatusIcon({ status }: { status: FieldStatus }) {
   );
 }
 
+export function PendingBadge({ status }: { status: CallStatus }) {
+  return <span className="field-status">{status === "checking_audio" ? "Checking" : "Not checked"}</span>;
+}
+
 export function FieldStatusBadge({ status, trailingSpace = false }: { status: FieldStatus; trailingSpace?: boolean }) {
   return (
     <span className={`field-status field-status--${status}`}>
