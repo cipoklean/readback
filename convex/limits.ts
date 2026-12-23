@@ -7,7 +7,7 @@ const limiter = new RateLimiter(components.rateLimiter, {
   newDemos: { kind: "token bucket", rate: 60, period: HOUR, capacity: 30 },
   callsPerDemo: { kind: "token bucket", rate: 6, period: MINUTE, capacity: 6 },
   calls: { kind: "token bucket", rate: 300, period: HOUR, capacity: 60 },
-  listensPerCall: { kind: "fixed window", rate: 6, period: HOUR },
+  listensPerCall: { kind: "fixed window", rate: 10, period: HOUR },
 });
 
 export async function limit(

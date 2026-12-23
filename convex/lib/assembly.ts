@@ -3,6 +3,7 @@ import type { Locale } from "./fields";
 export const SPEAK_MODEL = "assemblyai-tts-1-1";
 export const LISTEN_MODEL = "universal-3-6-pro";
 export const VOICES: Record<Locale, string> = { "en-US": "aai-selena", "en-GB": "aai-nancy" };
+export const CALLER_VOICES: Record<Locale, string> = { "en-US": "aai-peter", "en-GB": "aai-hoyt" };
 
 const MAX_WAIT_MS = 5_000;
 

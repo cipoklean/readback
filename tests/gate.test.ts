@@ -282,9 +282,15 @@ describe("the audio pipeline", () => {
     const before = await files();
     provider(["Fifty."]);
     const audio = new TextEncoder().encode("caller audio").buffer;
-    expect(await t.action(api.audio.sendReply, { callId, replyNumber: 0, audio, liveText: "15" })).toBe(
-      "ask_again",
-    );
+    expect(
+      await t.action(api.audio.sendReply, {
+        callId,
+        replyNumber: 0,
+        audio,
+        audioType: "audio/wav",
+        liveText: "15",
+      }),
+    ).toBe("ask_again");
     expect(await files()).toBe(before);
   });
 });
