@@ -34,12 +34,10 @@ beforeEach(async () => {
     const demoId = await ctx.db.insert("demos", { key: demoKey });
     const patient = { demoId, name: "Test Patient", locale: "en-GB" as const, phone: "07700 900123" };
     const patientId = await ctx.db.insert("patients", patient);
-    const opening = "readback_rules" as const;
     return await ctx.db.insert("prescriptions", {
       demoId,
       patientId,
       rxNumber: "RX-1",
-      opening,
       fields,
       refillsLeft: 2,
       version: 1,

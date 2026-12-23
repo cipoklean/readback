@@ -1,7 +1,6 @@
 import { ConvexError, v } from "convex/values";
 import { internalMutation, mutation } from "./_generated/server";
 import type { Locale, RefillFields } from "./lib/fields";
-import type { Opening } from "./lib/wording";
 import { limit } from "./limits";
 
 const KEEP_MS = 48 * 60 * 60 * 1000;
@@ -11,7 +10,6 @@ const FICTIONAL: {
   locale: Locale;
   phone: string;
   rxNumber: string;
-  opening: Opening;
   fields: RefillFields;
 }[] = [
   {
@@ -19,7 +17,6 @@ const FICTIONAL: {
     locale: "en-GB",
     phone: "07700 900123",
     rxNumber: "RB-1001",
-    opening: "agent_draft",
     fields: {
       drug: "hydroxyzine",
       strength: "25",
@@ -35,7 +32,6 @@ const FICTIONAL: {
     locale: "en-US",
     phone: "(415) 555-0134",
     rxNumber: "RB-1002",
-    opening: "readback_rules",
     fields: {
       drug: "mirtazapine",
       strength: "15",
@@ -51,7 +47,6 @@ const FICTIONAL: {
     locale: "en-US",
     phone: "(415) 555-0178",
     rxNumber: "RB-1003",
-    opening: "readback_rules",
     fields: {
       drug: "levothyroxine",
       strength: "112",
@@ -67,7 +62,6 @@ const FICTIONAL: {
     locale: "en-GB",
     phone: "07700 900456",
     rxNumber: "RB-1004",
-    opening: "readback_rules",
     fields: {
       drug: "warfarin",
       strength: "2.5",
@@ -92,13 +86,12 @@ export const open = mutation({
     if (existing) return null;
     await limit(ctx, "newDemos");
     const demoId = await ctx.db.insert("demos", { key });
-    for (const { name, locale, phone, rxNumber, opening, fields } of FICTIONAL) {
+    for (const { name, locale, phone, rxNumber, fields } of FICTIONAL) {
       const patientId = await ctx.db.insert("patients", { demoId, name, locale, phone });
       await ctx.db.insert("prescriptions", {
         demoId,
         patientId,
         rxNumber,
-        opening,
         fields,
         refillsLeft: 5,
         version: 1,

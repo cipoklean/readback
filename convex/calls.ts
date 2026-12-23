@@ -29,9 +29,9 @@ export const prescriptions = query({
       .withIndex("by_demo", (q) => q.eq("demoId", demo._id))
       .take(20);
     return await Promise.all(
-      rows.map(async ({ _id, patientId, rxNumber, fields, opening, refillsLeft }) => {
+      rows.map(async ({ _id, patientId, rxNumber, fields, refillsLeft }) => {
         const patient = (await ctx.db.get("patients", patientId))!;
-        return { _id, rxNumber, fields, opening, refillsLeft, name: patient.name, locale: patient.locale };
+        return { _id, rxNumber, fields, refillsLeft, name: patient.name, locale: patient.locale };
       }),
     );
   },

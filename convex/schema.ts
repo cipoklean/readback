@@ -69,7 +69,6 @@ export default defineSchema({
     patientId: v.id("patients"),
     rxNumber: v.string(),
     fields: refillFields,
-    opening,
     refillsLeft: v.number(),
     version: v.number(),
   }).index("by_demo", ["demoId"]),
