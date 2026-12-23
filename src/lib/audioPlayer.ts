@@ -1,6 +1,12 @@
 const silent =
   "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=";
 
+export class PlaybackInterrupted extends Error {
+  constructor() {
+    super("Audio playback interrupted.");
+  }
+}
+
 class SharedPlayer {
   private element: HTMLAudioElement | null = null;
   private currentToken = 0;
@@ -59,9 +65,10 @@ class SharedPlayer {
       };
       audio.addEventListener("ended", done, { once: true });
       audio.addEventListener("error", failed, { once: true });
-      this.cancelPlayback = () => reject(new Error("Audio playback interrupted."));
+      this.cancelPlayback = () => reject(new PlaybackInterrupted());
     });
 
+    finished.catch(() => undefined);
     try {
       await audio.play();
       await finished;
