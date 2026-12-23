@@ -32,3 +32,10 @@ dist-ssr
 
 .claude/
 .agents/skills/convex*
+results/clips/
+
+# Design checker state
+.taste-skill/
+
+# Browser check output
+ui-check/
