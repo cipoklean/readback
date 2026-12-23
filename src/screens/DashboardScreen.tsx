@@ -69,10 +69,10 @@ export function DashboardScreen({ demoKey, navigate }: { demoKey: string; naviga
       <section id="calls-work" className="work-section" data-screen="free">
         <div className="wrap work-content">
           <dl className="summary-row" aria-label="Call summary">
-            <div><dt>Calls</dt><dd>{totals.calls}</dd></div>
-            <div><dt>Placed</dt><dd>{totals.placed}</dd></div>
-            <div><dt>Handed over</dt><dd>{totals.handed}</dd></div>
-            <div><dt>Clips blocked</dt><dd>{totals.blocked}</dd></div>
+            <div><dt>Calls{" "}</dt><dd>{totals.calls}{" "}</dd></div>
+            <div><dt>Placed{" "}</dt><dd>{totals.placed}{" "}</dd></div>
+            <div><dt>Handed over{" "}</dt><dd>{totals.handed}{" "}</dd></div>
+            <div><dt>Clips blocked{" "}</dt><dd>{totals.blocked}{" "}</dd></div>
           </dl>
 
           <h2 className="heading-2 work-heading" id="recent-calls-heading">Recent calls</h2>
@@ -94,12 +94,12 @@ export function DashboardScreen({ demoKey, navigate }: { demoKey: string; naviga
                         onClick={() => setSelectedId(call._id)}
                       >
                         <span className="dashboard-call-top">
-                          <strong>{call.patientName}</strong>
-                          <time dateTime={new Date(call.startedAt).toISOString()}>{timeLabel(call.startedAt)}</time>
+                          <strong>{call.patientName}{" "}</strong>
+                          <time dateTime={new Date(call.startedAt).toISOString()}>{timeLabel(call.startedAt)}{" "}</time>
                         </span>
-                        <span className="dashboard-call-drug">{call.fields.drug} {call.fields.strength} {call.fields.unit}</span>
+                        <span className="dashboard-call-drug">{call.fields.drug} {call.fields.strength} {call.fields.unit}{" "}</span>
                         <CallStatusBadge status={call.status} />
-                        {blockedClips(call) ? <span className="clip-blocked-line">{blockedClips(call)} clip{blockedClips(call) === 1 ? "" : "s"} blocked</span> : null}
+                        {blockedClips(call) ? <span className="clip-blocked-line">{blockedClips(call)} clip{blockedClips(call) === 1 ? "" : "s"} blocked{" "}</span> : null}
                         {call.handoffReason ? <span className="handoff-list-reason">{reasonText[call.handoffReason] ?? call.handoffReason}</span> : null}
                       </button>
                     </li>
@@ -112,7 +112,7 @@ export function DashboardScreen({ demoKey, navigate }: { demoKey: string; naviga
                   <>
                     <div className="receipt-heading">
                       <div>
-                        <h3 className="heading-3">{selected.patientName}</h3>
+                        <h3 className="heading-3">{selected.patientName}{" "}</h3>
                         <CallStatusBadge status={selected.status} />
                         {selected.handoffReason ? <p>{reasonText[selected.handoffReason] ?? selected.handoffReason}</p> : null}
                       </div>
@@ -129,7 +129,7 @@ export function DashboardScreen({ demoKey, navigate }: { demoKey: string; naviga
                     <ol className="turn-list turn-list--receipt" aria-live="polite">
                       {selected.turns.map((turn) => (
                         <li key={turn._id} className={`turn turn--${turn.speaker}`}>
-                          <span className="turn-speaker">{turn.speaker === "agent" ? "Agent" : "Caller"}</span>
+                          <span className="turn-speaker">{turn.speaker === "agent" ? "Agent" : "Caller"}{" "}</span>
                           <p>{turn.text}</p>
                           {turn.verdict ? (
                             <p className="turn-verdict">

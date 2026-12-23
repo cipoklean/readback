@@ -1,5 +1,5 @@
 import type { CallStatus, FieldStatus } from "../lib/types";
-import { resultText, statusLine } from "../lib/copy";
+import { resultText } from "../lib/copy";
 
 export function StatusIcon({ status }: { status: FieldStatus }) {
   if (status === "verified") {
@@ -26,21 +26,30 @@ export function StatusIcon({ status }: { status: FieldStatus }) {
   );
 }
 
-export function FieldStatusBadge({ status }: { status: FieldStatus }) {
+export function FieldStatusBadge({ status, trailingSpace = false }: { status: FieldStatus; trailingSpace?: boolean }) {
   return (
     <span className={`field-status field-status--${status}`}>
       <StatusIcon status={status} />
-      <span>{resultText[status]}</span>
+      <span>{resultText[status]}{trailingSpace ? " " : ""}</span>
     </span>
   );
 }
 
+const activeCallText: Partial<Record<CallStatus, string>> = {
+  checking_audio: "Checking the audio",
+  clip_ready: "Playing the clip",
+  awaiting_reply: "Waiting for an answer",
+};
+
 export function CallStatusBadge({ status }: { status: CallStatus }) {
-  const visual = status === "refilled" ? "verified" : status === "handed_over" ? "flagged" : "fixed";
+  if (status !== "refilled" && status !== "handed_over") {
+    return <span className="field-status call-status-badge">{activeCallText[status]}{" "}</span>;
+  }
+  const visual = status === "refilled" ? "verified" : "flagged";
   return (
     <span className={`field-status call-status-badge field-status--${visual}`}>
       <StatusIcon status={visual} />
-      <span>{status === "refilled" ? "Placed" : status === "handed_over" ? "Handed over" : statusLine[status]}</span>
+      <span>{status === "refilled" ? "Placed" : "Handed over"}{" "}</span>
     </span>
   );
 }

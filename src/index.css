@@ -335,6 +335,13 @@ input:focus-visible {
   margin-bottom: 2px;
 }
 
+.wording-note {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--s-2);
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
 .wording-control label {
   min-height: 40px;
   display: flex;
@@ -458,17 +465,19 @@ input:focus-visible {
   background: var(--fixed-bg);
 }
 
-.result-note {
+.result-content {
   display: block;
-  margin-top: 3px;
+}
+
+.result-content .field-status {
+  vertical-align: bottom;
+}
+
+.result-note {
   color: inherit;
   font-size: 12px;
   font-weight: 400;
   white-space: normal;
-}
-
-.mobile-note-row {
-  display: none;
 }
 
 .field-status {
@@ -666,10 +675,54 @@ input:focus-visible {
   font-weight: 500;
 }
 
+.clip-controls {
+  display: grid;
+  grid-template-columns: auto minmax(64px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.clip-play-button {
+  min-width: 64px;
+}
+
+.clip-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 12%, transparent);
+}
+
+.clip-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--verified);
+  transition: width 180ms linear;
+}
+
+.clip-time,
+.clip-disabled-note {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clip-disabled-note {
+  color: var(--fixed);
+  font-weight: 500;
+  white-space: normal;
+}
+
 .clip-player audio {
   display: block;
   width: 100%;
   height: 36px;
+}
+
+.playback-recovery {
+  margin-top: var(--s-3);
 }
 
 .receipt-clip-player {
@@ -774,6 +827,7 @@ input:focus-visible {
 
 .dashboard-call-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .dashboard-call-list li + li .dashboard-call {
@@ -1007,27 +1061,29 @@ input:focus-visible {
     font-weight: 500;
   }
 
-  .check-table .result-note--desktop {
-    display: none;
+  .check-table tr {
+    position: relative;
   }
 
-  .check-table tr:has(+ tr.mobile-note-row) {
-    border-bottom: 0;
-    padding-bottom: 2px;
+  .note-separator {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
-  .check-table tr.mobile-note-row {
-    display: block;
-    padding: 0 0 8px;
-    border-bottom: 1px solid var(--line-strong);
+  .check-table tr:has(.result-note) {
+    padding-bottom: 24px;
   }
 
-  .check-table tr.mobile-note-row td {
-    display: block;
-  }
-
-  .check-table tr.mobile-note-row .result-note {
-    margin-top: 0;
+  .check-table tr:has(.result-note) .result-note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 22px);
+    max-width: none;
+    text-align: left;
   }
 
   .app-shell .panel {
