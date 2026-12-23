@@ -18,5 +18,5 @@
     "noUncheckedSideEffectImports": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["tests", "convex"]
+  "include": ["tests", "convex", "scripts/*.ts"]
 }

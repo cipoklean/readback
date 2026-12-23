@@ -1,0 +1,1957 @@
+{
+  "when": "2026-12-23T10:54:25.652Z",
+  "speakModel": "assemblyai-tts-1-1",
+  "listenModel": "universal-3-6-pro",
+  "voices": {
+    "en-US": "aai-selena",
+    "en-GB": "aai-nancy"
+  },
+  "runs": 3,
+  "cases": [
+    {
+      "id": "uk-date-as-may-1st",
+      "kind": "readback",
+      "group": "UK date",
+      "said": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is May 1st, 2027 at 7:15 PM.",
+      "heard": "Your refill is: Hydroxyzine: 25 mg, 30 tablets, twice a day. Pickup is May 1st, 2027, at 7:15 PM.",
+      "want": "pickupDate",
+      "got": "pickupDate",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "uk-date-with-rules",
+      "kind": "readback",
+      "group": "UK date",
+      "said": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams, the quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January, 2027, at 7:15 in the evening.",
+      "heard": "Let me read back your refill. The medicine is Hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 mg. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January, 2027, at 7:15 in the evening.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "numeric-date-is-not-proof",
+      "kind": "readback",
+      "group": "UK date",
+      "said": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 05/01/2027 at 7:15 PM.",
+      "heard": "Your refill is Hydroxyzine 25 mg, 30 tablets twice a day. Pickup is May 1st, 2027, at 7:15 PM.",
+      "want": "pickupDate",
+      "got": "pickupDate",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "us-draft",
+      "kind": "readback",
+      "group": "Clean",
+      "said": "Your refill is levothyroxine, 112 micrograms, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM.",
+      "heard": "Your refill is Levothyroxine, 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "us-with-rules",
+      "kind": "readback",
+      "group": "Clean",
+      "said": "The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms, the quantity is 90 tablets, take it once a day. Pickup is on January 5th, 2027 at 8:30 in the morning.",
+      "heard": "The medicine is Levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms; the quantity is 90 tablets; take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "decimal-strength",
+      "kind": "readback",
+      "group": "Decimal",
+      "said": "The medicine is Warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+      "heard": "The medicine is Warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 mg. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "leading-zero-strength",
+      "kind": "readback",
+      "group": "Decimal",
+      "said": "The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. The quantity is 56 tablets. Take it 3 times a day. Pickup is on the 11th of December, 2027, at 11:30 in the morning.",
+      "heard": "The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 mg. The quantity is 56 tablets. Take it 3 times a day. Pickup is on the 11th of December, 2027, at 11:30 in the morning.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "decimal-point-lost",
+      "kind": "readback",
+      "group": "Decimal",
+      "said": "Your refill is warfarin 25 mg, 30 tablets, once a day. Pickup is January 12th, 2027 at 12:05 PM.",
+      "heard": "Your refill is Warfarin: 25 mg, 30 tablets, once a day. Pickup is January 12th, 2027, at 12:05 PM.",
+      "want": "strength",
+      "got": "strength",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "mg-heard-as-mcg",
+      "kind": "readback",
+      "group": "mg/mcg",
+      "said": "Your refill is warfarin 2.5 micrograms, 30 tablets, once a day. Pickup is January 12th, 2027 at 12:05 PM.",
+      "heard": "Your refill is Warfarin: 2.5 mcg, 30 tablets, once a day. Pickup is January 12th, 2027, at 12:05 PM.",
+      "want": "unit",
+      "got": "unit",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "mcg-heard-as-mg",
+      "kind": "readback",
+      "group": "mg/mcg",
+      "said": "Your refill is levothyroxine 112 mg, 90 tablets, once a day. Pickup is January 5th, 2027 at 8:30 AM.",
+      "heard": "Your refill is Levothyroxine, 112 mg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM.",
+      "want": "unit",
+      "got": "unit",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "dose-and-count-swapped",
+      "kind": "readback",
+      "group": "Dose vs count",
+      "said": "Your refill is mirtazapine 28 mg, 15 tablets, once a day. Pickup is February 3rd, 2027 at 9:40 AM.",
+      "heard": "Your refill is mirtazapine: 28 mg, 15 tablets, once a day. Pickup is February 3rd, 2027, at 9:40 AM.",
+      "want": "strength, count",
+      "got": "strength, count",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "fifteen-heard-as-fifty",
+      "kind": "readback",
+      "group": "Dose vs count",
+      "said": "Your refill is mirtazapine 50 mg, 28 tablets, once a day. Pickup is February 3rd, 2027 at 9:40 AM.",
+      "heard": "Your refill is mirtazapine, 50 mg, 28 tablets, once a day. Pickup is February 3rd, 2027, at 9:40 AM.",
+      "want": "strength",
+      "got": "strength",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "one-to-five",
+      "kind": "readback",
+      "group": "Chunked numbers",
+      "said": "The medicine is mirtazapine. The strength is 1 to 5 milligrams. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February 2027, at 9:40 in the morning.",
+      "heard": "The medicine is mirtazapine. The strength is 1-5 mg. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February, 2027, at 9:40 in the morning.",
+      "want": "strength",
+      "got": "strength",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "wrong-frequency",
+      "kind": "readback",
+      "group": "Frequency",
+      "said": "Your refill is hydroxyzine 25 mg, 30 tablets, three times a day. Pickup is January 5th, 2027 at 7:15 PM.",
+      "heard": "Your refill is Hydroxyzine: 25 mg, 30 tablets, 3 times a day. Pickup is January 5th, 2027, at 7:15 PM.",
+      "want": "frequency",
+      "got": "frequency",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "pm-heard-as-am",
+      "kind": "readback",
+      "group": "AM/PM",
+      "said": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is January 5th, 2027 at 7:15 AM.",
+      "heard": "Your refill is Hydroxyzine, 25 mg, 30 tablets, twice a day. Pickup is January 5th, 2027, at 7:15 AM.",
+      "want": "pickupTime",
+      "got": "pickupTime",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "am-heard-as-pm",
+      "kind": "readback",
+      "group": "AM/PM",
+      "said": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027 at 8:30 in the evening.",
+      "heard": "Your refill is Levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 in the evening.",
+      "want": "pickupTime",
+      "got": "pickupTime",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "am-pm-dropped",
+      "kind": "readback",
+      "group": "AM/PM",
+      "said": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is January 5th, 2027 at 7:15.",
+      "heard": "Your refill is: Hydroxyzine 25 mg, 30 tablets twice a day. Pickup is January 5th, 2027, at 7:15.",
+      "want": "pickupTime",
+      "got": "pickupTime",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "hydralazine-for-hydroxyzine",
+      "kind": "readback",
+      "group": "Wrong drug",
+      "said": "Your refill is hydralazine 25 mg, 30 tablets, twice a day. Pickup is January 5th, 2027 at 7:15 PM.",
+      "heard": "Your refill is Hydralazine: 25 mg, 30 tablets, twice a day. Pickup is January 5th, 2027, at 7:15 PM.",
+      "want": "drug",
+      "got": "drug",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "right-name-wrong-spelling",
+      "kind": "readback",
+      "group": "Wrong drug",
+      "said": "The medicine is hydroxyzine, spelled H-Y-D-R-A-L-A-Z-I-N-E. The strength is 25 milligrams. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January 2027, at 7:15 in the evening.",
+      "heard": "The medicine is Hydroxyzine, spelled H-Y-D-R-A-L-A-Z-I-N-E. The strength is 25 mg. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January, 2027, at 7:15 in the evening.",
+      "want": "drug",
+      "got": "drug",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "celexa-for-celebrex",
+      "kind": "readback",
+      "group": "Sound-alike drugs",
+      "said": "Your refill is Celexa 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027 at 3:00 PM.",
+      "heard": "Your refill is Celexa, 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027, at 3 PM.",
+      "want": "drug",
+      "got": "drug",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "prednisolone-for-prednisone",
+      "kind": "readback",
+      "group": "Sound-alike drugs",
+      "said": "Your refill is prednisolone 10 mg, 21 tablets, once a day. Pickup is March 4th, 2027 at 4:45 PM.",
+      "heard": "Your refill is prednisolone: 10 mg, 21 tablets, once a day. Pickup is March 4th, 2027, at 4:45 PM.",
+      "want": "drug",
+      "got": "drug",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "xanax-for-zantac",
+      "kind": "readback",
+      "group": "Sound-alike drugs",
+      "said": "Your refill is Xanax 150 mg, 60 tablets, twice a day. Pickup is January 9th, 2027 at 10:20 AM.",
+      "heard": "Your refill is Xanax: 150 mg, 60 tablets, twice a day. Pickup is January 9th, 2027, at 10:20 AM.",
+      "want": "drug",
+      "got": "drug",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "us-phone-regrouped",
+      "kind": "readback",
+      "group": "Chunked numbers",
+      "said": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027 at 8:30 AM. We will text 415-555-0134.",
+      "heard": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027 at 8:30 AM. We will text 415-555-0134.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "uk-phone-chunked",
+      "kind": "readback",
+      "group": "Chunked numbers",
+      "said": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is on the 5th of January 2027 at 7:15 PM. We will text 07700, 900, 123.",
+      "heard": "Your refill is Hydroxyzine: 25 mg, 30 tablets, twice a day. Pickup is on the 5th of January, 2027, at 7:15 PM. We will text 07700-900-123.",
+      "want": "pass",
+      "got": "pass",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "phone-digit-wrong",
+      "kind": "readback",
+      "group": "Chunked numbers",
+      "said": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027 at 8:30 AM. We will text 415-555-0184.",
+      "heard": "Your refill is: Levothyroxine, 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM. We will text: 415-555-0184.",
+      "want": "phone",
+      "got": "phone",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "bare-yes",
+      "kind": "reply",
+      "group": "Short yes",
+      "said": "Yes.",
+      "heard": "Yes.",
+      "want": "unclear",
+      "got": "unclear",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "yeah-thats-right",
+      "kind": "reply",
+      "group": "Short yes",
+      "said": "Yeah, that's right.",
+      "heard": "Yeah, that's right.",
+      "want": "unclear",
+      "got": "unclear",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "yes-with-wrong-strength",
+      "kind": "reply",
+      "group": "Short yes",
+      "said": "Yes, fifty.",
+      "heard": "Yes, 50.",
+      "want": "mismatch",
+      "got": "mismatch",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "yes-with-right-strength",
+      "kind": "reply",
+      "group": "Short yes",
+      "said": "Yes, 15.",
+      "heard": "Yes, 15.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "single-number",
+      "kind": "reply",
+      "group": "Short reply",
+      "said": "25",
+      "heard": "25.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "digits-one-at-a-time",
+      "kind": "reply",
+      "group": "Chunked numbers",
+      "said": "Two, five.",
+      "heard": "25.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "one-twelve",
+      "kind": "reply",
+      "group": "Chunked numbers",
+      "said": "It says one twelve.",
+      "heard": "It says 112.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "hundred-and-twelve",
+      "kind": "reply",
+      "group": "Chunked numbers",
+      "said": "One hundred and twelve micrograms.",
+      "heard": "112 micrograms.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "right-number-wrong-unit",
+      "kind": "reply",
+      "group": "mg/mcg",
+      "said": "112 milligrams.",
+      "heard": "112 mg.",
+      "want": "mismatch",
+      "got": "mismatch",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "same-dose-in-micrograms",
+      "kind": "reply",
+      "group": "mg/mcg",
+      "said": "500 micrograms.",
+      "heard": "500 micrograms.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "two-and-a-half",
+      "kind": "reply",
+      "group": "Decimal",
+      "said": "Two and a half milligrams.",
+      "heard": "2.5 mg.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    },
+    {
+      "id": "changes-their-mind",
+      "kind": "reply",
+      "group": "Contradiction",
+      "said": "Fifteen, no wait, fifty.",
+      "heard": "15— no, wait, 50.",
+      "want": "unclear",
+      "got": "unclear",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "not-fifteen",
+      "kind": "reply",
+      "group": "Contradiction",
+      "said": "It's not fifteen.",
+      "heard": "It's not 15.",
+      "want": "unclear",
+      "got": "unclear",
+      "right": true,
+      "shouldPass": false
+    },
+    {
+      "id": "dose-and-frequency",
+      "kind": "reply",
+      "group": "Dose vs count",
+      "said": "25 milligrams, I take it 2 times a day.",
+      "heard": "25 mg, I take it 2 times a day.",
+      "want": "match",
+      "got": "match",
+      "right": true,
+      "shouldPass": true
+    }
+  ],
+  "replies": [
+    {
+      "stored": "25 mg",
+      "said": "Twenty five.",
+      "heard": "25.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "25 mg",
+      "said": "It's the twenty five milligram ones.",
+      "heard": "It's the 25 milligram ones.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "25 mg",
+      "said": "Uh, hang on, let me look. Okay, twenty five.",
+      "heard": "Hang on, let me look. Okay, 25.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "25 mg",
+      "said": "Two five zero.",
+      "heard": "250.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "25 mg",
+      "said": "Yep.",
+      "heard": "Yep.",
+      "want": "unclear",
+      "got": "unclear"
+    },
+    {
+      "stored": "25 mg",
+      "said": "The bottle says twenty five M G.",
+      "heard": "The bottle says 25 mg.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "15 mg",
+      "said": "Fifteen.",
+      "heard": "15.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "15 mg",
+      "said": "Fifty.",
+      "heard": "50.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "15 mg",
+      "said": "One five milligrams.",
+      "heard": "1.5 mg.",
+      "want": "match",
+      "got": "mismatch"
+    },
+    {
+      "stored": "15 mg",
+      "said": "Fifteen, one tablet at night.",
+      "heard": "15: 1 tablet at night.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "15 mg",
+      "said": "Mirtazapine fifteen milligrams.",
+      "heard": "Mirtazapine, 15 mg.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "15 mg",
+      "said": "Um. I don't have it with me.",
+      "heard": "Um, I don't have it with me.",
+      "want": "unclear",
+      "got": "unclear"
+    },
+    {
+      "stored": "15 mg",
+      "said": "Thirty milligrams.",
+      "heard": "30 milligrams.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "112 mcg",
+      "said": "One hundred twelve.",
+      "heard": "112.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "112 mcg",
+      "said": "A hundred and twelve micrograms.",
+      "heard": "112 micrograms.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "112 mcg",
+      "said": "One, one, two.",
+      "heard": "1, 1, 2.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "112 mcg",
+      "said": "A hundred and twenty.",
+      "heard": "120.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "112 mcg",
+      "said": "One hundred twelve M C G.",
+      "heard": "112 mcg.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "2.5 mg",
+      "said": "Two point five.",
+      "heard": "2.5.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "2.5 mg",
+      "said": "Twenty five.",
+      "heard": "25.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "2.5 mg",
+      "said": "Two and a half.",
+      "heard": "2 and a half.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "2.5 mg",
+      "said": "Two point five milligrams, once a day.",
+      "heard": "2.5 milligrams once a day.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "0.5 mg",
+      "said": "Half a milligram.",
+      "heard": "Half a milligram.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "0.5 mg",
+      "said": "Point five.",
+      "heard": "5.",
+      "want": "match",
+      "got": "mismatch"
+    },
+    {
+      "stored": "0.5 mg",
+      "said": "Zero point five milligrams.",
+      "heard": "0.5 milligrams.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "0.5 mg",
+      "said": "Five milligrams.",
+      "heard": "5 milligrams.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "0.5 mg",
+      "said": "Five hundred micrograms.",
+      "heard": "500 micrograms.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "150 mg",
+      "said": "One fifty.",
+      "heard": "150.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "150 mg",
+      "said": "A hundred and fifty.",
+      "heard": "150.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "150 mg",
+      "said": "One hundred and fifteen.",
+      "heard": "115.",
+      "want": "mismatch",
+      "got": "mismatch"
+    },
+    {
+      "stored": "150 mg",
+      "said": "One five zero.",
+      "heard": "150.",
+      "want": "match",
+      "got": "match"
+    },
+    {
+      "stored": "150 mg",
+      "said": "No, that's not right.",
+      "heard": "No, that's not right.",
+      "want": "unclear",
+      "got": "unclear"
+    }
+  ],
+  "refills": [
+    {
+      "id": "hydroxyzine",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 05/01/2027 at 7:15 PM.",
+        "heard": "Your refill is hydroxyzine 25 mg, 30 tablets twice a day. Pickup is May 1st, 2027 at 7:15 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "5 January 2027",
+            "field": "pickupDate",
+            "heard": "1 May 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 935,
+        "file": "results/clips/hydroxyzine-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's two, five. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January 2027, at 7:15 in the evening.",
+          "heard": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams, digit by digit, that's 25. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January, 2027, at 7:15 in the evening.",
+          "passed": true,
+          "failed": [],
+          "ms": 1920,
+          "file": "results/clips/hydroxyzine-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is 05/01/2027 at 8:30 AM.",
+        "heard": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is May 1st, 2027 at 8:30 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "5 January 2027",
+            "field": "pickupDate",
+            "heard": "1 May 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1001,
+        "file": "results/clips/levothyroxine-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's one, one, two. The quantity is 90 tablets. Take it once a day. Pickup is on the 5th of January 2027, at 8:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's 1-1-2. The quantity is 90 tablets. Take it once a day. Pickup is on the 5th of January, 2027, at 8:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2363,
+          "file": "results/clips/levothyroxine-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is warfarin 2.5 mg, 30 tablets, once a day. Pickup is 12/01/2027 at 12:05 PM.",
+        "heard": "Your refill is warfarin, 2.5 milligrams, 30 tablets, once a day. Pickup is December 1st, 2027 at 12:05 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "12 January 2027",
+            "field": "pickupDate",
+            "heard": "1 December 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1032,
+        "file": "results/clips/warfarin-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's two point five. The quantity is 30 tablets. Take it once a day. Pickup is on the 12th of January 2027, at 12:05 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's 2.5. The quantity is 30 tablets. Take it once a day. Pickup is on the 12th of January, 2027, at 12:05 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 1943,
+          "file": "results/clips/warfarin-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mirtazapine",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is 03/02/2027 at 9:40 AM.",
+        "heard": "Your refill is mirtazapine, 15 mg, 28 tablets, once a day. Pickup is March 2nd, 2027 at 9:40 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "3 February 2027",
+            "field": "pickupDate",
+            "heard": "2 March 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 925,
+        "file": "results/clips/mirtazapine-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's one, five. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February 2027, at 9:40 in the morning.",
+          "heard": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's 1, 5. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February 2027 at 9:40 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2544,
+          "file": "results/clips/mirtazapine-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "clonazepam",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is clonazepam 0.5 mg, 56 tablets, three times a day. Pickup is 11/12/2027 at 11:30 AM.",
+        "heard": "Your refill is clonazepam, 0.5 mg, 56 tablets, 3 times a day. Pickup is November 12th, 2027 at 11:30 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "11 December 2027",
+            "field": "pickupDate",
+            "heard": "12 November 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1130,
+        "file": "results/clips/clonazepam-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's zero point five. The quantity is 56 tablets. Take it three times a day. Pickup is on the 11th of December 2027, at 11:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is clonazepam, spelt C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's 0.5. The quantity is 56 tablets. Take it 3 times a day. Pickup is on the 11th of December 2027 at 11:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2447,
+          "file": "results/clips/clonazepam-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "celecoxib",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is 20/01/2027 at 3:00 PM.",
+        "heard": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027 at 3 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 962,
+        "file": "results/clips/celecoxib-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two, zero, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 20th of January 2027, at 3 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Celebrex, spelt C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two zero zero. The quantity is sixty tablets. Take it twice a day. Pickup is on the twentieth of January 2027 at three in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2066,
+          "file": "results/clips/celecoxib-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "prednisone",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is 04/03/2027 at 4:45 PM.",
+        "heard": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is April 3rd, 2027, at 4:45 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "4 March 2027",
+            "field": "pickupDate",
+            "heard": "3 April 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 973,
+        "file": "results/clips/prednisone-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's one, zero. The quantity is 21 tablets. Take it once a day. Pickup is on the 4th of March 2027, at 4:45 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is prednisone, spelt P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's 1-0. The quantity is 21 tablets. Take it once a day. Pickup is on the 4th of March 2027 at 4:45 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 1902,
+          "file": "results/clips/prednisone-en-GB-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ranitidine",
+      "run": 1,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is 09/01/2027 at 10:20 AM.",
+        "heard": "Your refill is Zantac, 150 mg, 60 tablets, twice a day. Pickup is September 1st, 2027 at 10:20 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "9 January 2027",
+            "field": "pickupDate",
+            "heard": "1 September 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1013,
+        "file": "results/clips/ranitidine-en-GB-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelt Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one five zero. The quantity is sixty tablets. Take it twice a day. Pickup is on the ninth of January 2027 at ten twenty in the morning.",
+          "passed": false,
+          "failed": [
+            {
+              "expected": "10:20 AM",
+              "field": "pickupTime",
+              "heard": "8:00 PM",
+              "ok": false,
+              "reason": "different_value"
+            }
+          ],
+          "ms": 1971,
+          "file": "results/clips/ranitidine-en-GB-1-readback-1.mp3"
+        },
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's 1-5-0. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January, 2027 at 10:20 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 1871,
+          "file": "results/clips/ranitidine-en-GB-1-readback-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hydroxyzine",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 01/05/2027 at 7:15 PM.",
+        "heard": "Your refill is Hydroxyzine, 25 mg, 30 tablets, twice a day. Pickup is January 5th, 2027, at 7:15 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1055,
+        "file": "results/clips/hydroxyzine-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's two, five. The quantity is 30 tablets. Take it twice a day. Pickup is on January 5th, 2027, at 7:15 in the evening.",
+          "heard": "Let me read back your refill. The medicine is Hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams; digit by digit, that's 2, 5. The quantity is 30 tablets. Take it twice a day. Pickup is on January 5th, 2027, at 7:15 in the evening.",
+          "passed": true,
+          "failed": [],
+          "ms": 2416,
+          "file": "results/clips/hydroxyzine-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is 01/05/2027 at 8:30 AM.",
+        "heard": "Your refill is Levothyroxine, 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1175,
+        "file": "results/clips/levothyroxine-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's one, one, two. The quantity is 90 tablets. Take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's 1-1-2. The quantity is 90 tablets. Take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2489,
+          "file": "results/clips/levothyroxine-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is warfarin 2.5 mg, 30 tablets, once a day. Pickup is 01/12/2027 at 12:05 PM.",
+        "heard": "Your refill is Warfarin, 2.5 mg, 30 tablets, once a day. Pickup is January 12th, 2027, at 12:05 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1081,
+        "file": "results/clips/warfarin-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's two point five. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's 2.5. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2204,
+          "file": "results/clips/warfarin-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mirtazapine",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is 02/03/2027 at 9:40 AM.",
+        "heard": "Your refill is mirtazapine, 15 mg, 28 tablets, once a day. Pickup is February 3rd, 2027, at 9:40 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1085,
+        "file": "results/clips/mirtazapine-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's one, five. The quantity is 28 tablets. Take it once a day. Pickup is on February 3rd, 2027, at 9:40 in the morning.",
+          "heard": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's 1, 5. The quantity is 28 tablets. Take it once a day. Pickup is on February 3rd, 2027, at 9:40 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2271,
+          "file": "results/clips/mirtazapine-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "clonazepam",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is clonazepam 0.5 mg, 56 tablets, three times a day. Pickup is 12/11/2027 at 11:30 AM.",
+        "heard": "Your refill is clonazepam, 0.5 mg, 56 tablets, 3 times a day. Pickup is December 11th, 2027, at 11:30 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1112,
+        "file": "results/clips/clonazepam-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's zero point five. The quantity is 56 tablets. Take it three times a day. Pickup is on December 11th, 2027, at 11:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams; digit by digit, that's 0.5. The quantity is 56 tablets. Take it 3 times a day. Pickup is on December 11th, 2027, at 11:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2438,
+          "file": "results/clips/clonazepam-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "celecoxib",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is 01/20/2027 at 3:00 PM.",
+        "heard": "Your refill is Celebrex: 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027, at 3 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1119,
+        "file": "results/clips/celecoxib-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two, zero, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on January 20th, 2027, at 3 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's 2-0-0. The quantity is 60 tablets. Take it twice a day. Pickup is on January 20th, 2027, at 3 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2272,
+          "file": "results/clips/celecoxib-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "prednisone",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is 03/04/2027 at 4:45 PM.",
+        "heard": "Your refill is Prednisone, 10 mg, 21 tablets, once a day. Pickup is March 4th, 2027, at 4:45 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 997,
+        "file": "results/clips/prednisone-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's one, zero. The quantity is 21 tablets. Take it once a day. Pickup is on March 4th, 2027, at 4:45 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 mg. Digit by digit, that's 1, 0. The quantity is 21 tablets. Take it once a day. Pickup is on March 4th, 2027, at 4:45 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2364,
+          "file": "results/clips/prednisone-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ranitidine",
+      "run": 1,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is 01/09/2027 at 10:20 AM.",
+        "heard": "Your refill is Zantac: 150 mg, 60 tablets, twice a day. Pickup is January 9th, 2027, at 10:20 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1164,
+        "file": "results/clips/ranitidine-en-US-1-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on January 9th, 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's 1-5-0. The quantity is 60 tablets. Take it twice a day. Pickup is on January 9th, 2027, at 10:20 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2128,
+          "file": "results/clips/ranitidine-en-US-1-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hydroxyzine",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 05/01/2027 at 7:15 PM.",
+        "heard": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is May 1st, 2027 at 7:15 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "5 January 2027",
+            "field": "pickupDate",
+            "heard": "1 May 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 904,
+        "file": "results/clips/hydroxyzine-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's two, five. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January 2027, at 7:15 in the evening.",
+          "heard": "Let me read back your refill. The medicine is hydroxyzine, spelt H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's 2-5. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January, 2027, at 7:15 in the evening.",
+          "passed": true,
+          "failed": [],
+          "ms": 2093,
+          "file": "results/clips/hydroxyzine-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is 05/01/2027 at 8:30 AM.",
+        "heard": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is May 1st, 2027 at 8:30 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "5 January 2027",
+            "field": "pickupDate",
+            "heard": "1 May 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1002,
+        "file": "results/clips/levothyroxine-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's one, one, two. The quantity is 90 tablets. Take it once a day. Pickup is on the 5th of January 2027, at 8:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is levothyroxine, spelt L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's 112. The quantity is 90 tablets. Take it once a day. Pickup is on the 5th of January 2027 at 8:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2161,
+          "file": "results/clips/levothyroxine-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is warfarin 2.5 mg, 30 tablets, once a day. Pickup is 12/01/2027 at 12:05 PM.",
+        "heard": "Your refill is Warfarin, 2.5 mg, 30 tablets, once a day. Pickup is December 1st, 2027, at 12:05 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "12 January 2027",
+            "field": "pickupDate",
+            "heard": "1 December 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1091,
+        "file": "results/clips/warfarin-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's two point five. The quantity is 30 tablets. Take it once a day. Pickup is on the 12th of January 2027, at 12:05 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's 2.5. The quantity is 30 tablets. Take it once a day. Pickup is on the 12th of January, 2027, at 12:05 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 1926,
+          "file": "results/clips/warfarin-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mirtazapine",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is 03/02/2027 at 9:40 AM.",
+        "heard": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is March 2nd, 2027 at 9:40 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "3 February 2027",
+            "field": "pickupDate",
+            "heard": "2 March 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 921,
+        "file": "results/clips/mirtazapine-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's one, five. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February 2027, at 9:40 in the morning.",
+          "heard": "Let me read back your refill. The medicine is mirtazapine, spelt M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's 1, 5. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February, 2027, at 9:40 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2573,
+          "file": "results/clips/mirtazapine-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "clonazepam",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is clonazepam 0.5 mg, 56 tablets, three times a day. Pickup is 11/12/2027 at 11:30 AM.",
+        "heard": "Your refill is clonazepam 0.5 mg, 56 tablets, 3 times a day. Pickup is November 12th, 2027 at 11:30 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "11 December 2027",
+            "field": "pickupDate",
+            "heard": "12 November 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1047,
+        "file": "results/clips/clonazepam-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's zero point five. The quantity is 56 tablets. Take it three times a day. Pickup is on the 11th of December 2027, at 11:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's 0.5. The quantity is 56 tablets. Take it 3 times a day. Pickup is on the 11th of December, 2027, at 11:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2413,
+          "file": "results/clips/clonazepam-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "celecoxib",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is 20/01/2027 at 3:00 PM.",
+        "heard": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027 at 3 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 866,
+        "file": "results/clips/celecoxib-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two, zero, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 20th of January 2027, at 3 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Celebrex, spelt C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's 2-0-0. The quantity is 60 tablets. Take it twice a day. Pickup is on the 20th of January 2027 at 3 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2159,
+          "file": "results/clips/celecoxib-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "prednisone",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is 04/03/2027 at 4:45 PM.",
+        "heard": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is April 3rd, 2027 at 4:45 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "4 March 2027",
+            "field": "pickupDate",
+            "heard": "3 April 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 961,
+        "file": "results/clips/prednisone-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's one, zero. The quantity is 21 tablets. Take it once a day. Pickup is on the 4th of March 2027, at 4:45 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is prednisone, spelt P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams, digit by digit that's 1-0. The quantity is 21 tablets. Take it once a day. Pickup is on the 4th of March 2027 at 4:45 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 1869,
+          "file": "results/clips/prednisone-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ranitidine",
+      "run": 2,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is 09/01/2027 at 10:20 AM.",
+        "heard": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is September 1st, 2027 at 10:20 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "9 January 2027",
+            "field": "pickupDate",
+            "heard": "1 September 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 976,
+        "file": "results/clips/ranitidine-en-GB-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelt Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's 1-5-0. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January 2027 at 10:20 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 1994,
+          "file": "results/clips/ranitidine-en-GB-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hydroxyzine",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 01/05/2027 at 7:15 PM.",
+        "heard": "Your refill is Hydroxyzine, 25 mg, 30 tablets twice a day. Pickup is January 5th, 2027, at 7:15 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1122,
+        "file": "results/clips/hydroxyzine-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's two, five. The quantity is 30 tablets. Take it twice a day. Pickup is on January 5th, 2027, at 7:15 in the evening.",
+          "heard": "Let me read back your refill. The medicine is Hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's 2, 5. The quantity is 30 tablets. Take it twice a day. Pickup is on January 5th, 2027, at 7:15 in the evening.",
+          "passed": true,
+          "failed": [],
+          "ms": 3070,
+          "file": "results/clips/hydroxyzine-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is 01/05/2027 at 8:30 AM.",
+        "heard": "Your refill is Levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1179,
+        "file": "results/clips/levothyroxine-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's one, one, two. The quantity is 90 tablets. Take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's 1-1-2. The quantity is 90 tablets. Take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 3042,
+          "file": "results/clips/levothyroxine-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is warfarin 2.5 mg, 30 tablets, once a day. Pickup is 01/12/2027 at 12:05 PM.",
+        "heard": "Your refill is Warfarin: 2.5 mg, 30 tablets, once a day. Pickup is January 12th, 2027, at 12:05 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1233,
+        "file": "results/clips/warfarin-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's two point five. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's 2.5. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2108,
+          "file": "results/clips/warfarin-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mirtazapine",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is 02/03/2027 at 9:40 AM.",
+        "heard": "Your refill is mirtazapine, 15 mg, 28 tablets, once a day. Pickup is February 3rd, 2027, at 9:40 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1020,
+        "file": "results/clips/mirtazapine-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's one, five. The quantity is 28 tablets. Take it once a day. Pickup is on February 3rd, 2027, at 9:40 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams; digit by digit, that's 1, 5. The quantity is 28 tablets. Take it once a day. Pickup is on February 3rd, 2027, at 9:40 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2262,
+          "file": "results/clips/mirtazapine-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "clonazepam",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is clonazepam 0.5 mg, 56 tablets, three times a day. Pickup is 12/11/2027 at 11:30 AM.",
+        "heard": "Your refill is clonazepam, 0.5 mg, 56 tablets, 3 times a day. Pickup is December 11th, 2027, at 11:30 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1126,
+        "file": "results/clips/clonazepam-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's zero point five. The quantity is 56 tablets. Take it three times a day. Pickup is on December 11th, 2027, at 11:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's 0.5. The quantity is 56 tablets. Take it 3 times a day. Pickup is on December 11th, 2027, at 11:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2300,
+          "file": "results/clips/clonazepam-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "celecoxib",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is 01/20/2027 at 3:00 PM.",
+        "heard": "Your refill is Celebrex, 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027, at 3 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 973,
+        "file": "results/clips/celecoxib-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two, zero, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on January 20th, 2027, at 3 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's 2-0-0. The quantity is 60 tablets. Take it twice a day. Pickup is on January 20th, 2027, at 3 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2277,
+          "file": "results/clips/celecoxib-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "prednisone",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is 03/04/2027 at 4:45 PM.",
+        "heard": "Your refill is Prednisone, 10 mg, 21 tablets, once a day. Pickup is March 4th, 2027, at 4:45 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1159,
+        "file": "results/clips/prednisone-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's one, zero. The quantity is 21 tablets. Take it once a day. Pickup is on March 4th, 2027, at 4:45 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 mg. Digit by digit: that's 1, 0. The quantity is 21 tablets. Take it once a day. Pickup is on March 4th, 2027, at 4:45 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2161,
+          "file": "results/clips/prednisone-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ranitidine",
+      "run": 2,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is 01/09/2027 at 10:20 AM.",
+        "heard": "Your refill is Zantac, 150 mg, 60 tablets, twice a day. Pickup is January 9th, 2027, at 10:20 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1064,
+        "file": "results/clips/ranitidine-en-US-2-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on January 9th, 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's 1-5-0. The quantity is 60 tablets. Take it twice a day. Pickup is on January 9th, 2027, at 10:20 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2203,
+          "file": "results/clips/ranitidine-en-US-2-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hydroxyzine",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 05/01/2027 at 7:15 PM.",
+        "heard": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is May 1st, 2027 at 7:15 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "5 January 2027",
+            "field": "pickupDate",
+            "heard": "1 May 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 953,
+        "file": "results/clips/hydroxyzine-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's two, five. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January 2027, at 7:15 in the evening.",
+          "heard": "Let me read back your refill. The medicine is hydroxyzine, spelt H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams, digit by digit that's 2, 5. The quantity is 30 tablets. Take it twice a day. Pickup is on the 5th of January 2027 at 7:15 in the evening.",
+          "passed": true,
+          "failed": [],
+          "ms": 1972,
+          "file": "results/clips/hydroxyzine-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is 05/01/2027 at 8:30 AM.",
+        "heard": "Your refill is levothyroxine 112 mcg, 90 tablets once a day. Pickup is May 1st, 2027 at 8:30 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "5 January 2027",
+            "field": "pickupDate",
+            "heard": "1 May 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 918,
+        "file": "results/clips/levothyroxine-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's one, one, two. The quantity is 90 tablets. Take it once a day. Pickup is on the 5th of January 2027, at 8:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's 112. The quantity is 90 tablets. Take it once a day. Pickup is on the 5th of January, 2027, at 8:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2087,
+          "file": "results/clips/levothyroxine-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is warfarin 2.5 mg, 30 tablets, once a day. Pickup is 12/01/2027 at 12:05 PM.",
+        "heard": "Your refill is warfarin, 2.5 mg, 30 tablets once a day. Pickup is December 1st, 2027 at 12:05 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "12 January 2027",
+            "field": "pickupDate",
+            "heard": "1 December 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 961,
+        "file": "results/clips/warfarin-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's two point five. The quantity is 30 tablets. Take it once a day. Pickup is on the 12th of January 2027, at 12:05 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is warfarin, spelt W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's 2.5. The quantity is 30 tablets. Take it once a day. Pickup is on the 12th of January 2027 at 12:05 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 1845,
+          "file": "results/clips/warfarin-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mirtazapine",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is 03/02/2027 at 9:40 AM.",
+        "heard": "Your refill is mirtazapine, 15 mg, 28 tablets, once a day. Pickup is March 2nd, 2027 at 9:40 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "3 February 2027",
+            "field": "pickupDate",
+            "heard": "2 March 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 957,
+        "file": "results/clips/mirtazapine-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's one, five. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February 2027, at 9:40 in the morning.",
+          "heard": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams, digit by digit, that's 1-5. The quantity is 28 tablets. Take it once a day. Pickup is on the 3rd of February 2027 at 9:40 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2126,
+          "file": "results/clips/mirtazapine-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "clonazepam",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is clonazepam 0.5 mg, 56 tablets, three times a day. Pickup is 11/12/2027 at 11:30 AM.",
+        "heard": "Your refill is clonazepam, 0.5 mg, 56 tablets, 3 times a day. Pickup is November 12th, 2027, at 11:30 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "11 December 2027",
+            "field": "pickupDate",
+            "heard": "12 November 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1130,
+        "file": "results/clips/clonazepam-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's zero point five. The quantity is 56 tablets. Take it three times a day. Pickup is on the 11th of December 2027, at 11:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is clonazepam, spelt C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams, digit by digit, that's 0.5. The quantity is 56 tablets. Take it 3 times a day. Pickup is on the 11th of December 2027 at 11:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2064,
+          "file": "results/clips/clonazepam-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "celecoxib",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is 20/01/2027 at 3:00 PM.",
+        "heard": "Your refill is Celebrex, 200 mg, 60 tablets, twice a day. Pickup is January 20th, 2027 at 3 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 935,
+        "file": "results/clips/celecoxib-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two, zero, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 20th of January 2027, at 3 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Celebrex, spelt C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's 2-0-0. The quantity is 60 tablets. Take it twice a day. Pickup is on the 20th of January 2027 at 3 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2019,
+          "file": "results/clips/celecoxib-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "prednisone",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is 04/03/2027 at 4:45 PM.",
+        "heard": "Your refill is prednisone, 10 mg, 21 tablets, once a day. Pickup is April 3rd, 2027 at 4:45 PM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "4 March 2027",
+            "field": "pickupDate",
+            "heard": "3 April 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 962,
+        "file": "results/clips/prednisone-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's one, zero. The quantity is 21 tablets. Take it once a day. Pickup is on the 4th of March 2027, at 4:45 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is prednisone, spelt P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams, digit by digit, that's 1-0. The quantity is 21 tablets. Take it once a day. Pickup is on the 4th of March 2027 at 4:45 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 1910,
+          "file": "results/clips/prednisone-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ranitidine",
+      "run": 3,
+      "locale": "en-GB",
+      "raw": {
+        "text": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is 09/01/2027 at 10:20 AM.",
+        "heard": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is September 1st, 2027 at 10:20 AM.",
+        "passed": false,
+        "failed": [
+          {
+            "expected": "9 January 2027",
+            "field": "pickupDate",
+            "heard": "1 September 2027",
+            "ok": false,
+            "reason": "day_and_month_swapped"
+          }
+        ],
+        "ms": 1015,
+        "file": "results/clips/ranitidine-en-GB-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelt Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's 1-5-0. The quantity is 60 tablets. Take it twice a day. Pickup is on the 9th of January 2027 at 10:20 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 1821,
+          "file": "results/clips/ranitidine-en-GB-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "hydroxyzine",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is hydroxyzine 25 mg, 30 tablets, twice a day. Pickup is 01/05/2027 at 7:15 PM.",
+        "heard": "Your refill is Hydroxyzine: 25 mg, 30 tablets twice a day. Pickup is January 5th, 2027, at 7:15 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1097,
+        "file": "results/clips/hydroxyzine-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams. Digit by digit, that's two, five. The quantity is 30 tablets. Take it twice a day. Pickup is on January 5th, 2027, at 7:15 in the evening.",
+          "heard": "Let me read back your refill. The medicine is Hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. The strength is 25 milligrams; digit by digit, that's 2, 5. The quantity is 30 tablets. Take it twice a day. Pickup is on January 5th, 2027, at 7:15 in the evening.",
+          "passed": true,
+          "failed": [],
+          "ms": 2318,
+          "file": "results/clips/hydroxyzine-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "levothyroxine",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is levothyroxine 112 mcg, 90 tablets, once a day. Pickup is 01/05/2027 at 8:30 AM.",
+        "heard": "Your refill is Levothyroxine 112 mcg, 90 tablets, once a day. Pickup is January 5th, 2027, at 8:30 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1097,
+        "file": "results/clips/levothyroxine-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's one, one, two. The quantity is 90 tablets. Take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Levothyroxine, spelled L-E-V-O-T-H-Y-R-O-X-I-N-E. The strength is 112 micrograms. Digit by digit, that's 1-1-2. The quantity is 90 tablets. Take it once a day. Pickup is on January 5th, 2027, at 8:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2452,
+          "file": "results/clips/levothyroxine-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is warfarin 2.5 mg, 30 tablets, once a day. Pickup is 01/12/2027 at 12:05 PM.",
+        "heard": "Your refill is Warfarin: 2.5 mg, 30 tablets, once a day. Pickup is January 12th, 2027, at 12:05 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1099,
+        "file": "results/clips/warfarin-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's two point five. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Warfarin, spelled W-A-R-F-A-R-I-N. The strength is 2.5 milligrams. Digit by digit, that's 2.5. The quantity is 30 tablets. Take it once a day. Pickup is on January 12th, 2027, at 12:05 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2188,
+          "file": "results/clips/warfarin-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "mirtazapine",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is mirtazapine 15 mg, 28 tablets, once a day. Pickup is 02/03/2027 at 9:40 AM.",
+        "heard": "Your refill is mirtazapine, 15 mg, 28 tablets, once a day. Pickup is February 3rd, 2027, at 9:40 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1056,
+        "file": "results/clips/mirtazapine-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's one, five. The quantity is 28 tablets. Take it once a day. Pickup is on February 3rd, 2027, at 9:40 in the morning.",
+          "heard": "Let me read back your refill. The medicine is mirtazapine, spelled M-I-R-T-A-Z-A-P-I-N-E. The strength is 15 milligrams. Digit by digit, that's 1, 5. The quantity is 28 tablets. Take it once a day. Pickup is on February 3rd, 2027, at 9:40 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2275,
+          "file": "results/clips/mirtazapine-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "clonazepam",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is clonazepam 0.5 mg, 56 tablets, three times a day. Pickup is 12/11/2027 at 11:30 AM.",
+        "heard": "Your refill is clonazepam, 0.5 mg, 56 tablets, 3 times a day. Pickup is December 11th, 2027, at 11:30 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1169,
+        "file": "results/clips/clonazepam-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's zero point five. The quantity is 56 tablets. Take it three times a day. Pickup is on December 11th, 2027, at 11:30 in the morning.",
+          "heard": "Let me read back your refill. The medicine is clonazepam, spelled C-L-O-N-A-Z-E-P-A-M. The strength is 0.5 milligrams. Digit by digit, that's 0.5. The quantity is 56 tablets. Take it 3 times a day. Pickup is on December 11th, 2027, at 11:30 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2386,
+          "file": "results/clips/clonazepam-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "celecoxib",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is Celebrex 200 mg, 60 tablets, twice a day. Pickup is 01/20/2027 at 3:00 PM.",
+        "heard": "Your refill is Celebrex, 200 mg, 60 tablets twice a day. Pickup is January 20th, 2027, at 3 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1000,
+        "file": "results/clips/celecoxib-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's two, zero, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on January 20th, 2027, at 3 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Celebrex, spelled C-E-L-E-B-R-E-X. The strength is 200 milligrams. Digit by digit, that's 2-0-0. The quantity is 60 tablets. Take it twice a day. Pickup is on January 20th, 2027, at 3 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2217,
+          "file": "results/clips/celecoxib-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "prednisone",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is prednisone 10 mg, 21 tablets, once a day. Pickup is 03/04/2027 at 4:45 PM.",
+        "heard": "Your refill is Prednisone, 10 mg, 21 tablets, once a day. Pickup is March 4th, 2027, at 4:45 PM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1041,
+        "file": "results/clips/prednisone-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams. Digit by digit, that's one, zero. The quantity is 21 tablets. Take it once a day. Pickup is on March 4th, 2027, at 4:45 in the afternoon.",
+          "heard": "Let me read back your refill. The medicine is Prednisone, spelled P-R-E-D-N-I-S-O-N-E. The strength is 10 milligrams; digit by digit, that's 1, 0. The quantity is 21 tablets. Take it once a day. Pickup is on March 4th, 2027, at 4:45 in the afternoon.",
+          "passed": true,
+          "failed": [],
+          "ms": 2166,
+          "file": "results/clips/prednisone-en-US-3-readback-1.mp3"
+        }
+      ]
+    },
+    {
+      "id": "ranitidine",
+      "run": 3,
+      "locale": "en-US",
+      "raw": {
+        "text": "Your refill is Zantac 150 mg, 60 tablets, twice a day. Pickup is 01/09/2027 at 10:20 AM.",
+        "heard": "Your refill is Zantac: 150 mg, 60 tablets, twice a day. Pickup is January 9th, 2027, at 10:20 AM.",
+        "passed": true,
+        "failed": [],
+        "ms": 1109,
+        "file": "results/clips/ranitidine-en-US-3-raw.mp3"
+      },
+      "attempts": [
+        {
+          "text": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's one, five, zero. The quantity is 60 tablets. Take it twice a day. Pickup is on January 9th, 2027, at 10:20 in the morning.",
+          "heard": "Let me read back your refill. The medicine is Zantac, spelled Z-A-N-T-A-C. The strength is 150 milligrams. Digit by digit, that's 1-5-0. The quantity is 60 tablets. Take it twice a day. Pickup is on January 9th, 2027, at 10:20 in the morning.",
+          "passed": true,
+          "failed": [],
+          "ms": 2171,
+          "file": "results/clips/ranitidine-en-US-3-readback-1.mp3"
+        }
+      ]
+    }
+  ]
+}
