@@ -118,9 +118,10 @@ function checkStrengthAndUnit(expected: Expected, text: string): { strength: Ver
   )) {
     values.push(heardDecimal(m[1]));
   }
-  for (const m of rest.matchAll(/\bdigit by digit\W+(?:that's |that is )?(\d[\d.,-]*(?: to \d+)*)/g)) {
-    const digits = m[1].replace(/[.,-]+$/, "");
-    values.push(/ to /.test(digits) ? digits : heardDecimal(digits.replace(/[,-]/g, "")));
+  for (const m of rest.matchAll(
+    /\bdigit by digit\W+(?:that's |that is )?(\d(?:(?:, ?|[ -]|\.(?=\d))?\d)*(?: to \d+)*)/g,
+  )) {
+    values.push(/ to /.test(m[1]) ? m[1] : heardDecimal(m[1].replace(/[ ,-]/g, "")));
   }
 
   const strength = judge(values, expected.strength);

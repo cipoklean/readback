@@ -165,6 +165,7 @@ export function normalize(text: string): string {
   t = t
     .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
     .replace(/(^|[^\d.])\.(\d)/g, "$10.$2")
+    .replace(/(\d)[- ]point[- ](?=\d)/g, "$1.")
     .replace(/(\d)(?=(?:mg|mcg|ug|g|ml|am|pm|milli|micro|grams?|units?|tab|cap|pill)[a-z]*\b)/g, "$1 ")
     .replace(/\b(double|triple) (\w+)/g, (_, times: string, word: string) =>
       Array(times === "double" ? 2 : 3)

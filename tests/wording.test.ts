@@ -52,7 +52,8 @@ test("the agent's draft uses the locale's slash date", () => {
 test("the rules spell the drug, read digits and write the date out", () => {
   expect(buildReadback(fields, "en-GB", openingLevels("readback_rules"))).toBe(
     "Let me read back your refill. The medicine is hydroxyzine, spelled H-Y-D-R-O-X-Y-Z-I-N-E. " +
-      "The strength is two five milligrams. The quantity is 30 tablets. Take it twice a day. " +
+      "The strength is 25 milligrams. Digit by digit, that's two, five. " +
+      "The quantity is 30 tablets. Take it twice a day. " +
       "Pickup is on the 5th of January 2027, at 7:15 in the evening.",
   );
 });

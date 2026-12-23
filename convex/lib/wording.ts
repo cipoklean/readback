@@ -77,8 +77,11 @@ export function buildReadback(fields: RefillFields, locale: Locale, levels: Leve
     .toUpperCase()
     .split("")
     .join("-");
+  const dose = `${strength} ${UNIT_NAMES[unit][strength === "1" ? 0 : 1]}`;
   const digits = digitsAloud(strength);
-  const unitName = UNIT_NAMES[unit][strength === "1" ? 0 : 1];
+  const digitByDigit = digits.includes(" ")
+    ? ` Digit by digit, that's ${digits.includes("point") ? digits : digits.replace(/ /g, ", ")}.`
+    : "";
   const { day, month, year } = parseDate(pickupDate);
   const date =
     levels.pickupDate < 2
@@ -95,8 +98,8 @@ export function buildReadback(fields: RefillFields, locale: Locale, levels: Leve
       ? `The medicine is ${drug}, spelled ${spelled}.`
       : `The medicine is ${drug}. I'll spell that. ${spelled}.`,
     levels.strength < 2 && levels.unit < 2
-      ? `The strength is ${digits} ${unitName}.`
-      : `The strength is ${strength} ${unitName}. Digit by digit, that's ${digits.includes("point") ? digits : digits.replace(/ /g, ", ")}.`,
+      ? `The strength is ${dose}.${digitByDigit}`
+      : `The strength is ${dose}. I'll say that again. ${dose}.${digitByDigit}`,
     levels.count < 2 ? `The quantity is ${tablets}.` : `You will get ${tablets}. The quantity is ${count}.`,
     `Take it ${FREQUENCY_TEXT[frequency]}.`,
     `Pickup is on ${date}, at ${clockAloud(pickupTime)}.`,

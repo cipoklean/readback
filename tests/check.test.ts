@@ -158,6 +158,7 @@ describe("reasons a receipt can explain", () => {
     ["strength", { dose: "2 to 5 mg" }, "different_value"],
     ["strength", { dose: "25 mg or 50 mg" }, "conflicting_values"],
     ["strength", { dose: "025 mg" }, "different_value"],
+    ["strength", { dose: "25 milligrams. Digit by digit, that's 2.5" }, "conflicting_values"],
     ["count", { count: "tablets" }, "not_heard"],
   ] as const)("%s: %o -> %s", (field, over, why) => {
     expect(failed(base, clip(over))).toEqual([field]);
@@ -171,6 +172,16 @@ describe("reasons a receipt can explain", () => {
     "Hydroxyzine 25 milligrammes, 30 tabs, twice each day, 5th January 2027, quarter past seven in the evening",
     "Hydroxyzine. Two, five, milligrams. 30 tablets. Twice a day. The 5th of January, 2027 at 19:15.",
   ])("other ways to write the same clip pass: %s", (heard) => expect(failed(base, heard)).toEqual([]));
+
+  test.each([
+    ["12.5", "12.5 milligrams. Digit by digit, that's 1, 2.5."],
+    ["12.5", "12.5 milligrams. Digit by digit, that's 1-2.5."],
+    ["37.5", "37.5 mg. I'll say that again: 37.5 mg. Digit by digit: that's 3-7-point-5."],
+    ["200", "200 milligrams; digit by digit, that's 2-0-0."],
+    ["15", "15 mg. Digit by digit, that's 1, 5."],
+  ])("real transcripts of the digits for %s mg pass: %s", (strength, dose) => {
+    expect(failed({ ...base, strength }, clip({ dose }))).toEqual([]);
+  });
 
   test("an empty or unrelated transcript fails every field", () => {
     expect(failed(base, "")).toHaveLength(7);
