@@ -176,7 +176,7 @@ export function normalize(text: string): string {
       isSmall(word) || isTens(word) ? `${word} point five` : /^\d+$/.test(word) ? `${word}.5` : whole,
     )
     .replace(/\b(?:one|a) half\b|\bhalf (?:of )?an?\b/g, "0.5")
-    .replace(/(?<![\d.:/-])\d(?:,? +\d(?![\d.:/-]))+(?!\d)/g, (run) => run.replace(/\D/g, ""));
+    .replace(/(?<![\d.:/-])\d(?:,? +\d(?![\d:/-]|\.\d))+/g, (run) => run.replace(/\D/g, ""));
 
   t = t
     .replace(
