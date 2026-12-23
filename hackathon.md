@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** assemblyai-tts-1-1, universal-3-6-pro, assemblyai-stt-3-7-realtime-agent
 - **Started:** 2026-12-23T08:11:28Z
-- **Last updated:** 2026-12-23T11:25:39Z
+- **Last updated:** 2026-12-23T12:34:02Z
 
 ## Partner evidence
 
@@ -53,3 +53,12 @@ Built the Call screen and the live dashboard, with a microphone path and sample 
 all seven details correctly, and 39 of 39 spoken cases were decided correctly (`RESULTS.md`, `scripts/results.ts`).
 Deployed to Vercel and a Convex production deployment, then ran all three demo calls there in a real browser
 (`scripts/ui-check.mjs`). Convex features: realtime queries.
+
+### 2026-12-23 - e56c9fd
+Fixed four things found by a judge-style test of the live app. The read-back played from a hidden audio element while the
+visible player stayed at 0:00, so the call looked stalled. One player, unlocked by the Start call click, now plays the clip and
+shows its progress. If the browser blocks or stalls the sound, a large "Play the read-back to the caller" button takes the place
+of the status and the failure goes to Sentry (`src/lib/audioPlayer.ts`, `src/screens/CallScreen.tsx`). Replay is off while the
+microphone is open, so the agent's own voice can't answer for the caller. Every call now starts from the agent's own wording
+(`convex/demos.ts`), receipt text is separated, and the live dashboard fits on a phone. The browser check now uses the browser's
+real autoplay policy and covers both screens at 390 px (`scripts/ui-check.mjs`).

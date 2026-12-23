@@ -101,8 +101,9 @@ Measured on 23 December 2026 with real audio. Every transcript is in [`results/`
 - **39 of 39 scored cases** decided correctly when spoken aloud, including wrong drugs, mg for mcg, swapped dose and count, and AM for PM.
 - **32 fresh replies:** 30 decided correctly, and none of the 10 wrong or missing strengths was accepted. The other two were asked again.
 - **About 2.2 seconds** (median) to speak and check one clip.
-- **213 automated tests**, one of which checks 5,000 random clips field by field.
+- **220 automated tests**, one of which checks 5,000 random clips field by field.
 - **A browser check** runs all three demo calls against production, including one through the microphone path with recorded audio.
+  It also blocks the sound on purpose to test recovery, and checks both screens at phone width.
 
 ## Repository structure
 
