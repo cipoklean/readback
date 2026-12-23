@@ -20,7 +20,6 @@ export type Prescription = {
   _id: Id<"prescriptions">;
   rxNumber: string;
   fields: RefillFields;
-  opening: Opening;
   refillsLeft: number;
   name: string;
   locale: Locale;

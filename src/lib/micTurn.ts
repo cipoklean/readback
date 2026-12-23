@@ -124,6 +124,10 @@ export class MicTurns {
     return this.liveText;
   }
 
+  isCapturing() {
+    return this.capturing && !this.submitting;
+  }
+
   submitTurn(): { audio: ArrayBuffer; liveText: string } {
     this.submitting = true;
     this.capturing = false;

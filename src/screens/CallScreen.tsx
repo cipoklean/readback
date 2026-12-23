@@ -6,15 +6,11 @@ import { Attempts } from "../components/Attempts";
 import { CheckTable } from "../components/CheckTable";
 import { errorText, reasonText, statusLine } from "../lib/copy";
 import { formatPickup, formatRawField } from "../lib/format";
-import { player } from "../lib/audioPlayer";
+import { PlaybackInterrupted, player } from "../lib/audioPlayer";
 import { MicTurns } from "../lib/micTurn";
 import { captureStep } from "../lib/sentry";
 import { useOpenDemo } from "../lib/useOpenDemo";
 import type { CallDetail, Lines, Opening, Prescription } from "../lib/types";
-
-function isAutoplayError(error: unknown) {
-  return error instanceof DOMException && (error.name === "NotAllowedError" || error.name === "AbortError");
-}
 
 export function CallScreen({ demoKey }: { demoKey: string }) {
   useOpenDemo(demoKey);
@@ -53,7 +49,7 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
 
   if (micRef.current == null) micRef.current = new MicTurns();
 
-  const opening = selected && openingChoice?.prescription === selected._id ? openingChoice.opening : (selected?.opening ?? "readback_rules");
+  const opening = selected && openingChoice?.prescription === selected._id ? openingChoice.opening : "agent_draft";
 
   const releaseMic = async () => {
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -156,19 +152,15 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
     if (!activeCall.clipUrl) return;
     setClipPlaying(true);
     try {
-      if (automatic) {
-        document.querySelectorAll<HTMLAudioElement>("audio.verified-clip-player").forEach((audio) => audio.pause());
-      }
       await player.playUrl(activeCall.clipUrl);
       setClipNeedsGesture(false);
       await clipFinished({ callId: activeCall._id });
     } catch (cause) {
+      if (cause instanceof PlaybackInterrupted) return;
       clipSessions.current.delete(key);
       setClipNeedsGesture(true);
-      if (!(automatic && isAutoplayError(cause))) {
-        captureStep(cause, "playback");
-        setError(errorText(cause));
-      }
+      captureStep(cause, automatic ? "autoplay" : "playback");
+      if (!automatic) setError(errorText(cause));
     } finally {
       setClipPlaying(false);
     }
@@ -203,13 +195,31 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
     })();
   }, [call, lines]);
 
+  const startClick = () => {
+    void player.unlock();
+    void beginCall();
+  };
+
+  const playClipFromCard = (activeCall: CallDetail) => {
+    if (!activeCall.clipUrl || micRef.current?.isCapturing()) return;
+    if (activeCall.status === "clip_ready") {
+      const key = `${activeCall._id}:${activeCall.clipUrl}`;
+      clipSessions.current.add(key);
+      void playVerifiedClip(activeCall, key, false);
+      return;
+    }
+    void player.playUrl(activeCall.clipUrl).catch((cause) => {
+      captureStep(cause, "playback");
+      setError(errorText(cause));
+    });
+  };
+
   const beginCall = async () => {
     if (!selected) return;
     setError(null);
     setMicProblem(null);
     setStarting(true);
     try {
-      await player.unlock();
       if (!streamRef.current && navigator.mediaDevices?.getUserMedia) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({
@@ -282,6 +292,7 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
   const waitingForPrescriptions = prescriptions === undefined || prescriptions === null;
   const canAnswer = call?.status === "awaiting_reply" && !submittingAnswer;
   const handoffReason = call?.handoffReason ? reasonText[call.handoffReason] ?? call.handoffReason : null;
+  const playbackBlocked = call?.status === "clip_ready" && clipNeedsGesture;
 
   return (
     <main id="top" className="app-main call-layout">
@@ -315,8 +326,8 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
                         onClick={() => setPrescriptionId(prescription._id)}
                       >
                         <span className="picker-copy">
-                          <span className="picker-name">{prescription.name}</span>
-                          <span className="picker-meta">{prescription.fields.drug} {prescription.fields.strength} {prescription.fields.unit} · {prescription.locale === "en-GB" ? "UK caller" : "US caller"}</span>
+                          <span className="picker-name">{prescription.name}{" "}</span>
+                          <span className="picker-meta">{prescription.fields.drug} {prescription.fields.strength} {prescription.fields.unit} · {prescription.locale === "en-GB" ? "UK caller" : "US caller"}{" "}</span>
                         </span>
                         <span className="picker-rx">{prescription.rxNumber}</span>
                       </button>
@@ -329,26 +340,27 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
                   {selected ? (
                     <>
                       <dl className="detail-list">
-                        <div><dt>Patient</dt><dd>{selected.name}</dd></div>
-                        <div><dt>Drug</dt><dd>{selected.fields.drug}</dd></div>
-                        <div><dt>Strength</dt><dd>{selected.fields.strength} {selected.fields.unit}</dd></div>
-                        <div><dt>Count</dt><dd>{selected.fields.count}</dd></div>
-                        <div><dt>Frequency</dt><dd>{formatRawField("frequency", selected.fields, selected.locale)}</dd></div>
-                        <div><dt>Pickup</dt><dd>{formatPickup(selected.fields, selected.locale)}</dd></div>
-                        <div><dt>Refills left</dt><dd>{selected.refillsLeft}</dd></div>
+                        <div><dt>Patient{" "}</dt><dd>{selected.name}{" "}</dd></div>
+                        <div><dt>Drug{" "}</dt><dd>{selected.fields.drug}{" "}</dd></div>
+                        <div><dt>Strength{" "}</dt><dd>{selected.fields.strength} {selected.fields.unit}{" "}</dd></div>
+                        <div><dt>Count{" "}</dt><dd>{selected.fields.count}{" "}</dd></div>
+                        <div><dt>Frequency{" "}</dt><dd>{formatRawField("frequency", selected.fields, selected.locale)}{" "}</dd></div>
+                        <div><dt>Pickup{" "}</dt><dd>{formatPickup(selected.fields, selected.locale)}{" "}</dd></div>
+                        <div><dt>Refills left{" "}</dt><dd>{selected.refillsLeft}{" "}</dd></div>
                       </dl>
-                      <fieldset className="wording-control">
+                      <fieldset className="wording-control" aria-describedby="wording-note">
                         <legend>First attempt uses</legend>
+                        <p className="wording-note" id="wording-note">The agent's own wording is checked unedited. Readback's wording is the safer version.</p>
                         <label>
                           <input type="radio" name="opening" checked={opening === "agent_draft"} onChange={() => selected && setOpeningChoice({ prescription: selected._id, opening: "agent_draft" })} />
-                          <span>The agent's own wording</span>
+                          <span>The agent's own wording{" "}</span>
                         </label>
                         <label>
                           <input type="radio" name="opening" checked={opening === "readback_rules"} onChange={() => selected && setOpeningChoice({ prescription: selected._id, opening: "readback_rules" })} />
                           <span>Readback's wording</span>
                         </label>
                       </fieldset>
-                      <button className="btn btn--primary" type="button" onClick={() => void beginCall()} disabled={starting || selected.refillsLeft < 1}>
+                      <button className="btn btn--primary" type="button" onClick={startClick} disabled={starting || selected.refillsLeft < 1}>
                         {starting ? "Starting call" : "Start call"}
                       </button>
                     </>
@@ -362,20 +374,19 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
                 <div className="status-top">
                   <div className="status-copy">
                     <h2 className="heading-2">{call?.patientName ?? "Call"}</h2>
-                    <p>{call ? statusLine[call.status] : "Starting the call."}</p>
+                    <p>{call ? (playbackBlocked ? "This clip passed, but the browser blocked the sound." : statusLine[call.status]) : "Starting the call."}</p>
                     {handoffReason ? <p className="handoff-reason">{handoffReason}</p> : null}
-                    {micProblem ? <p className="mic-note">{micProblem}</p> : null}
+                    {playbackBlocked && call?.clipUrl ? (
+                      <button className="btn btn--primary playback-recovery" type="button" onClick={() => {
+                        const key = `${call._id}:${call.clipUrl}`;
+                        clipSessions.current.add(key);
+                        void playVerifiedClip(call, key, false);
+                      }} disabled={clipPlaying}>Play the read-back to the caller</button>
+                    ) : null}
                     {socketWarning ? <p className="mic-note">{socketWarning}</p> : null}
                     {error ? <p className="error-text" role="alert">{error}</p> : null}
                   </div>
                   <div className="status-actions">
-                    {call?.clipUrl && clipNeedsGesture ? (
-                      <button className="btn btn--primary btn--sm" type="button" onClick={() => {
-                        const key = `${call._id}:${call.clipUrl}`;
-                        clipSessions.current.add(key);
-                        void playVerifiedClip(call, key, false);
-                      }} disabled={clipPlaying}>Play the read-back</button>
-                    ) : null}
                     {call?.status === "refilled" || call?.status === "handed_over" ? (
                       <button className="btn btn--secondary" type="button" onClick={resetCall}>Start another call</button>
                     ) : null}
@@ -399,6 +410,7 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
                       </div>
                       <div className="sample-group">
                         <h3>Try without a microphone</h3>
+                        {micProblem ? <p className="mic-note">{micProblem}</p> : null}
                         <div className="sample-buttons">
                           <button className="btn btn--secondary" type="button" disabled={!canAnswer} onClick={() => void playSample("right")}>Play a caller with the right strength</button>
                           <button className="btn btn--secondary" type="button" disabled={!canAnswer} onClick={() => void playSample("wrong")}>Play a caller with the wrong strength</button>
@@ -415,7 +427,7 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
                 <div className="call-column call-column--attempts">
                   <section className="panel attempts-panel" aria-labelledby="attempts-heading">
                     <h3 className="heading-3" id="attempts-heading">Clip attempts</h3>
-                    {call ? <Attempts attempts={call.attempts} clipUrl={call.clipUrl} /> : <p className="muted-block">Waiting for the first clip.</p>}
+                    {call ? <Attempts attempts={call.attempts} clipUrl={call.clipUrl} clipDisabled={call.status === "awaiting_reply"} clipDisabledReason="Available again after the call" onPlayClip={() => playClipFromCard(call)} /> : <p className="muted-block">Waiting for the first clip.</p>}
                   </section>
                 </div>
                 <div className="call-column call-column--evidence">
@@ -427,7 +439,7 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
                         <ol className="turn-list">
                           {call.turns.map((turn) => (
                             <li key={turn._id} className={`turn turn--${turn.speaker}`}>
-                              <span className="turn-speaker">{turn.speaker === "agent" ? "Agent" : "Caller"}</span>
+                              <span className="turn-speaker">{turn.speaker === "agent" ? "Agent" : "Caller"}{" "}</span>
                               <p>{turn.text}</p>
                               {turn.verdict ? (
                                 <p className="turn-verdict">
