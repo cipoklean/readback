@@ -21,7 +21,14 @@ export type Opening = "agent_draft" | "readback_rules";
 export type FieldStatus = "verified" | "fixed" | "flagged";
 
 export const MAX_RETRIES = 2;
-export const STRENGTH_QUESTION = "What strength is on your bottle?";
+
+export const LINES = {
+  question: "What strength is on your bottle?",
+  ask_again:
+    "Sorry, I need to be sure. What strength is on your bottle? Please read me the number on the label.",
+  handoff: "I haven't placed this refill. I'm passing you to a member of the pharmacy team.",
+  placed: "Thank you, that matches. Your refill is placed.",
+};
 
 const DIGIT_WORDS = "zero one two three four five six seven eight nine".split(" ");
 

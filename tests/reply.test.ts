@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { checkStrengthReply } from "../convex/lib/reply";
+import { checkStrengthReply, combineReplies } from "../convex/lib/reply";
 
 const fifteen = { strength: "15", unit: "mg" } as const;
 const of = (stored: Parameters<typeof checkStrengthReply>[0], reply: string) =>
@@ -93,4 +93,16 @@ test("numbers said in chunks", () => {
   expect(of({ strength: "2.5", unit: "mg" }, "twenty-five")).toBe("mismatch");
   expect(of({ strength: "25", unit: "mg" }, "zero two five")).toBe("mismatch");
   expect(of({ strength: "25", unit: "mg" }, "zero two five milligrams")).toBe("mismatch");
+});
+
+test("two transcripts of one reply: the live one can only block", () => {
+  const verdict = (reply: string) => checkStrengthReply(fifteen, reply);
+  expect(combineReplies(verdict("15"), verdict("15")).outcome).toBe("match");
+  expect(combineReplies(verdict("15"), verdict("")).outcome).toBe("match");
+  expect(combineReplies(verdict("15"), verdict("50"))).toMatchObject({
+    outcome: "unclear",
+    reason: "transcripts_disagree",
+  });
+  expect(combineReplies(verdict("50"), verdict("15")).outcome).toBe("mismatch");
+  expect(combineReplies(verdict("Yes."), verdict("15")).outcome).toBe("unclear");
 });

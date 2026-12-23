@@ -45,24 +45,37 @@ export const levels = v.object({
 
 export const opening = v.union(v.literal("agent_draft"), v.literal("readback_rules"));
 
+export const lineName = v.union(
+  v.literal("question"),
+  v.literal("ask_again"),
+  v.literal("handoff"),
+  v.literal("placed"),
+);
+
 export default defineSchema({
+  demos: defineTable({
+    key: v.string(),
+  }).index("by_key", ["key"]),
+
   patients: defineTable({
+    demoId: v.id("demos"),
     name: v.string(),
     locale,
     phone: v.string(),
-  }),
+  }).index("by_demo", ["demoId"]),
 
   prescriptions: defineTable({
+    demoId: v.id("demos"),
     patientId: v.id("patients"),
     rxNumber: v.string(),
     fields: refillFields,
+    opening,
     refillsLeft: v.number(),
     version: v.number(),
-  })
-    .index("by_patient", ["patientId"])
-    .index("by_rx_number", ["rxNumber"]),
+  }).index("by_demo", ["demoId"]),
 
   calls: defineTable({
+    demoId: v.id("demos"),
     patientId: v.id("patients"),
     prescriptionId: v.id("prescriptions"),
     readBack: v.object({ version: v.number(), fields: refillFields }),
@@ -80,7 +93,7 @@ export default defineSchema({
     repliesUsed: v.number(),
     handoffReason: v.optional(v.string()),
     endedAt: v.optional(v.number()),
-  }).index("by_status", ["status"]),
+  }).index("by_demo", ["demoId"]),
 
   attempts: defineTable({
     callId: v.id("calls"),
@@ -106,6 +119,7 @@ export default defineSchema({
     callId: v.id("calls"),
     speaker: v.union(v.literal("agent"), v.literal("caller")),
     text: v.string(),
+    liveText: v.optional(v.string()),
     verdict: v.optional(
       v.object({
         outcome: v.union(v.literal("match"), v.literal("mismatch"), v.literal("unclear")),
@@ -124,4 +138,11 @@ export default defineSchema({
   })
     .index("by_call", ["callId"])
     .index("by_prescription", ["prescriptionId"]),
+
+  lines: defineTable({
+    name: lineName,
+    locale,
+    text: v.string(),
+    clipId: v.id("_storage"),
+  }).index("by_name", ["name", "locale"]),
 });

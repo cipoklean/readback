@@ -12,6 +12,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@convex-dev/rate-limiter": "0.4.3",
+    "@sentry/node": "11.27.0",
+    "@sentry/react": "11.27.0",
     "convex": "^1.52.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

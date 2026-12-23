@@ -20,6 +20,11 @@ function amount(value: string, unit: HeardUnit): string {
     : `${Math.round(Number(value) * factor * 1000)}`;
 }
 
+export function combineReplies(server: ReplyVerdict, live: ReplyVerdict): ReplyVerdict {
+  if (server.outcome !== "match" || live.outcome !== "mismatch") return server;
+  return { outcome: "unclear", heard: `${server.heard} / ${live.heard}`, reason: "transcripts_disagree" };
+}
+
 export function checkStrengthReply(
   stored: Pick<RefillFields, "strength" | "unit">,
   transcript: string,
