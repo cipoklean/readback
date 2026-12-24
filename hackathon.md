@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** assemblyai-tts-1-1, universal-3-6-pro, assemblyai-stt-3-7-realtime-agent
 - **Started:** 2026-12-23T08:11:28Z
-- **Last updated:** 2026-12-23T23:45:09Z
+- **Last updated:** 2026-12-24T00:20:05Z
 
 ## Partner evidence
 
@@ -66,3 +66,7 @@ real autoplay policy and covers both screens at 390 px (`scripts/ui-check.mjs`).
 ### 2026-12-23 - 40af16e
 Recording the demo video showed that every field read "Flagged" while the first clip was still being checked. Fields now read
 "Checking" until there is a result (`src/components/CheckTable.tsx`), and the browser check covers it (`scripts/ui-check.mjs`).
+
+### 2026-12-24 - demo video
+Recorded the demo video end to end against the live site: the UK date block and fix, the wrong-strength handover, and the live
+dashboard, with narration and captions. All audio in the video is real output from the deployed app and its test clips.
