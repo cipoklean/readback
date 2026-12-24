@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** assemblyai-tts-1-1, universal-3-6-pro, assemblyai-stt-3-7-realtime-agent
 - **Started:** 2026-12-23T08:11:28Z
-- **Last updated:** 2026-12-24T00:20:05Z
+- **Last updated:** 2026-12-24T08:06:09Z
 
 ## Partner evidence
 
@@ -70,3 +70,8 @@ Recording the demo video showed that every field read "Flagged" while the first 
 ### 2026-12-24 - demo video
 Recorded the demo video end to end against the live site: the UK date block and fix, the wrong-strength handover, and the live
 dashboard, with narration and captions. All audio in the video is real output from the deployed app and its test clips.
+
+### 2026-12-24 - submission polish
+Reordered the README so a judge can verify the project first and read second: the test commands are now near the top,
+with what the 220 tests prove and what each deeper check needs. Confirmed on a clean clone of the public repository:
+`npm install`, `npm test` (220 passed in about 5 seconds), `npm run lint` and `npm run build` all pass with no keys or setup.

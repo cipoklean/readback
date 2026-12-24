@@ -13,6 +13,37 @@
 
 All patients and prescriptions are fictional.
 
+## Run the tests
+
+```bash
+git clone https://github.com/cipoklean/readback.git
+cd readback
+npm install
+npm test
+```
+
+**220 tests pass in about 5 seconds, with no keys, no sign-up and no network.** Verified on a clean clone of this
+repository. They test the gate itself:
+
+- the check engine, field by field: wrong drugs, mg for mcg either way, dose and count swapped, AM for PM, day and month
+  swapped, and correct phone numbers left alone
+- the 39 scored cases in [`tests/cases.json`](tests/cases.json), six of them transcribed from real audio
+- 5,000 random clips, and every strength against every reply: a pass only when the clip or the caller really said the
+  stored value
+- the server-side gate with convex-test: one write only, and never after a wrong strength, a bare "yes" or a changed
+  prescription. The browser can never mark anything as verified
+- spoken-number parsing, from "two fifty" to "one oh five"
+- the microphone buffering and the shared clip player in the browser
+
+For deeper proof:
+
+| Check | Command | Needs |
+|---|---|---|
+| Types and lint | `npm run lint` | nothing |
+| The measurements behind [RESULTS.md](RESULTS.md) | `npm run results` | an AssemblyAI key and a small amount of credit |
+| The live site, end to end | `node scripts/ui-check.mjs https://readback-lime.vercel.app --no-shots` | a Chromium browser |
+
+
 ## Why this matters
 
 - In August 2026, Kinney Drugs [took its AI assistant off incoming calls](https://www.wcax.com/2026/08/07/kinney-drugs-pulls-back-ai-phone-assistant-after-hundreds-customer-complaints/)
@@ -124,7 +155,7 @@ scripts/ui-check.mjs browser check with a fake microphone
 results/             every transcript behind RESULTS.md
 ```
 
-## Run it locally
+## Run the app locally
 
 ```bash
 npm install
@@ -136,15 +167,8 @@ npx convex run lines:prepare             # speaks and checks the agent's fixed l
 npm run dev
 ```
 
-```bash
-npm test             # unit and Convex tests
-npm run lint         # types and lint
-npm run build
-npm run results      # real audio, about 8 minutes, uses AssemblyAI credit
-node scripts/ui-check.mjs https://readback-lime.vercel.app --no-shots
-npx convex deploy    # production backend
-npx vercel --prod    # production site, needs VITE_CONVEX_URL and VITE_SENTRY_DSN
-```
+Deploy your own with `npx convex deploy` for the backend and `npx vercel --prod` for the site, which needs
+`VITE_CONVEX_URL` and `VITE_SENTRY_DSN`.
 
 ## Attribution
 
