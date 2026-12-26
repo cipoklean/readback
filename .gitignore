@@ -31,7 +31,9 @@ dist-ssr
 *.sw?
 
 .claude/
-.agents/skills/convex*
+.agents/
+CLAUDE.md
+skills-lock.json
 results/clips/
 
 # Design checker state
