@@ -228,7 +228,12 @@ export function CallScreen({ demoKey }: { demoKey: string }) {
           streamRef.current = stream;
           await micRef.current?.attach(stream);
         } catch (cause) {
-          if (!(cause instanceof DOMException && (cause.name === "NotAllowedError" || cause.name === "NotFoundError"))) {
+          if (
+            !(
+              cause instanceof DOMException &&
+              (cause.name === "NotAllowedError" || cause.name === "NotFoundError" || cause.name === "NotSupportedError")
+            )
+          ) {
             captureStep(cause, "mic");
           }
           setMicProblem("No microphone is available, so the sample callers are ready below.");

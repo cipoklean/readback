@@ -1,5 +1,8 @@
 import { TurnAudioBuffer } from "./turnBuffer";
+import { createSafeWebSocketConstructor } from "./safeWebSocket";
 import { concatenatePcm, pcmToWav } from "./wav";
+
+const SafeWebSocket = createSafeWebSocketConstructor();
 
 type TurnCallbacks = {
   onTranscript: (text: string, final: boolean) => void;
@@ -52,12 +55,12 @@ export class MicTurns {
   private acceptFrame(frame: ArrayBuffer) {
     if (this.submitting) return;
     this.buffer.accept(frame);
-    if (this.socket?.readyState === WebSocket.OPEN) this.flush();
+    if (this.socket?.readyState === SafeWebSocket.OPEN) this.flush();
   }
 
   private flush() {
     const socket = this.socket;
-    if (!socket || socket.readyState !== WebSocket.OPEN) return;
+    if (!socket || socket.readyState !== SafeWebSocket.OPEN) return;
     const backlog = this.buffer.unsent();
     backlog.forEach((frame) => socket.send(frame));
     this.buffer.markSent(backlog.length);
@@ -73,7 +76,7 @@ export class MicTurns {
       "wss://streaming.us.assemblyai.com/v3/ws?token=" +
       encodeURIComponent(token) +
       "&sample_rate=16000&speech_model=assemblyai-stt-3-7-realtime-agent&mode=balanced";
-    const socket = new WebSocket(url);
+    const socket = new SafeWebSocket(url);
     this.socket = socket;
     socket.binaryType = "arraybuffer";
     socket.onopen = () => this.flush();
@@ -115,7 +118,7 @@ export class MicTurns {
   finishAnswer() {
     if (this.submitting) return;
     const socket = this.socket;
-    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "ForceEndpoint" }));
+    if (socket?.readyState === SafeWebSocket.OPEN) socket.send(JSON.stringify({ type: "ForceEndpoint" }));
     window.clearTimeout(this.finishTimer);
     this.finishTimer = window.setTimeout(() => this.callbacks?.onEndTurn(), 2000);
   }
@@ -151,7 +154,7 @@ export class MicTurns {
     this.socket = null;
     if (!socket) return;
     try {
-      if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "Terminate" }));
+      if (socket.readyState === SafeWebSocket.OPEN) socket.send(JSON.stringify({ type: "Terminate" }));
       socket.close();
     } catch {
       // Closing a socket that is already closing is harmless.
@@ -161,7 +164,7 @@ export class MicTurns {
   private cancelSocket() {
     const socket = this.socket;
     this.socket = null;
-    if (socket && socket.readyState <= WebSocket.OPEN) {
+    if (socket && socket.readyState <= SafeWebSocket.OPEN) {
       try {
         socket.close();
       } catch {

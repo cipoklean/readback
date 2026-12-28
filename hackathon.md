@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** assemblyai-tts-1-1, universal-3-6-pro, assemblyai-stt-3-7-realtime-agent
 - **Started:** 2026-12-23T08:11:28Z
-- **Last updated:** 2026-12-24T08:06:09Z
+- **Last updated:** 2026-12-28T09:25:48Z
 
 ## Partner evidence
 
@@ -75,3 +75,16 @@ dashboard, with narration and captions. All audio in the video is real output fr
 Reordered the README so a judge can verify the project first and read second: the test commands are now near the top,
 with what the 220 tests prove and what each deeper check needs. Confirmed on a clean clone of the public repository:
 `npm install`, `npm test` (220 passed in about 5 seconds), `npm run lint` and `npm run build` all pass with no keys or setup.
+
+### 2026-12-28 - Week 3: live WebSocket crash
+Sentry caught two production issues on the live demo. RETRY-RECEIPT-K was a `TypeError` during the Convex client
+connect on Chrome Mobile 158 (Android 10): a browser wrapper around `window.WebSocket` called the native constructor
+without `new`, and the error reached the React error boundary, replacing the whole app with the error screen.
+RETRY-RECEIPT-J was a `NotSupportedError` from the microphone step on Linux Chrome, which the sample-caller fallback
+already handles.
+
+Readback now gives both Convex (`src/main.tsx`) and the AssemblyAI live transcript (`src/lib/micTurn.ts`) a safe
+WebSocket constructor. It always builds sockets with `new`, falls back to the `WebSocket` from a hidden same-origin
+iframe if `window.WebSocket` throws that `new`-operator `TypeError`, and shows a plain message instead of the error
+screen if no working WebSocket exists. `beginCall` no longer sends `NotSupportedError` to Sentry, and a unit test
+covers the constructor when `window.WebSocket` only accepts construction with `new` (`tests/safe-websocket.test.ts`).
